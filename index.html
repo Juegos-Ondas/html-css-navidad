@@ -1,0 +1,1784 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Repaso Navideño HTML5 y CSS · IFCD0110</title>
+<style>
+  :root {
+    --bg-dark: #091812;
+    --bg-card: #12281f;
+    --bg-card-hover: #19362a;
+    --primary: #16a34a;
+    --primary-light: #4ade80;
+    --primary-glow: rgba(22, 163, 74, 0.36);
+    --secondary: #dc2626;
+    --secondary-light: #f87171;
+    --accent: #facc15;
+    --accent-soft: #fef08a;
+    --text-main: #f8fafc;
+    --text-muted: #c7d9cf;
+    --success: #00e676;
+    --success-bg: rgba(0, 230, 118, 0.14);
+    --error: #ff5c77;
+    --error-bg: rgba(255, 92, 119, 0.16);
+    --border: rgba(250, 204, 21, 0.24);
+    --radius: 16px;
+    --shadow: 0 10px 30px rgba(2, 10, 7, 0.62);
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html, body {
+    height: 100%;
+    min-height: 100dvh;
+    background: radial-gradient(circle at top right, #2a1014, var(--bg-dark) 62%, #07130e 100%);
+    color: var(--text-main);
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    line-height: 1.5;
+    overflow-x: hidden;
+  }
+
+  .app-shell {
+    display: flex;
+    flex-direction: column;
+    min-height: 100dvh;
+    max-width: 680px;
+    margin: 0 auto;
+    padding-top: env(safe-area-inset-top);
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+
+  /* Pantallas */
+  .screen {
+    display: none;
+    flex-direction: column;
+    flex: 1;
+    padding: 20px 16px 104px;
+    animation: fadeIn 0.3s ease-out;
+  }
+
+  .screen.active {
+    display: flex;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Bienvenida */
+  .welcome-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    padding: 32px 24px;
+    margin: auto 0;
+    text-align: center;
+    box-shadow: var(--shadow);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .welcome-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 5px;
+    background: repeating-linear-gradient(
+      90deg,
+      #dc2626 0 18px,
+      #fef08a 18px 26px,
+      #16a34a 26px 44px,
+      #fef08a 44px 52px
+    );
+  }
+
+  .logo-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 84px;
+    height: 84px;
+    font-size: 46px;
+    background: linear-gradient(135deg, rgba(220, 38, 38, 0.25), rgba(22, 163, 74, 0.28));
+    border: 2px solid var(--accent);
+    border-radius: 24px;
+    margin-bottom: 18px;
+    box-shadow: 0 0 26px rgba(250, 204, 21, 0.28);
+  }
+
+  .course-pill {
+    display: inline-block;
+    background: rgba(220, 38, 38, 0.22);
+    color: #fecaca;
+    border: 1px solid rgba(248, 113, 113, 0.45);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 5px 12px;
+    border-radius: 999px;
+    margin-bottom: 12px;
+  }
+
+  h1 {
+    font-size: clamp(1.65rem, 5vw, 2.15rem);
+    font-weight: 800;
+    line-height: 1.2;
+    margin-bottom: 14px;
+    background: linear-gradient(90deg, #fef08a, #ffffff, #86efac);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .welcome-desc {
+    color: var(--text-muted);
+    font-size: 0.98rem;
+    margin-bottom: 22px;
+  }
+
+  .tags-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 22px;
+  }
+
+  .topic-tag {
+    background: rgba(22, 163, 74, 0.14);
+    border: 1px solid rgba(134, 239, 172, 0.3);
+    padding: 6px 12px;
+    border-radius: 10px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #dcfce7;
+  }
+
+  .notice-box {
+    background: rgba(250, 204, 21, 0.1);
+    border: 1px dashed rgba(250, 204, 21, 0.5);
+    border-radius: 14px;
+    padding: 12px 14px;
+    font-size: 0.86rem;
+    color: var(--accent-soft);
+  }
+
+  /* Header Juego */
+  .game-header {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 12px 16px;
+    margin-bottom: 16px;
+    box-shadow: 0 4px 16px rgba(2, 10, 7, 0.45);
+  }
+
+  .stats-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+    font-size: 0.9rem;
+    font-weight: 700;
+  }
+
+  .progress-label {
+    color: var(--text-muted);
+  }
+
+  .badges-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .stat-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 800;
+  }
+
+  .score-pill {
+    background: rgba(220, 38, 38, 0.24);
+    color: #fecaca;
+    border: 1px solid rgba(248, 113, 113, 0.45);
+  }
+
+  .streak-pill {
+    background: rgba(250, 204, 21, 0.16);
+    color: var(--accent);
+    border: 1px solid rgba(250, 204, 21, 0.42);
+  }
+
+  .progress-track {
+    width: 100%;
+    height: 8px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--secondary), var(--accent), var(--primary-light));
+    border-radius: 999px;
+    transition: width 0.35s ease;
+  }
+
+  /* Tarjeta de Pregunta */
+  .question-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 20px 18px;
+    margin-bottom: 16px;
+    box-shadow: var(--shadow);
+  }
+
+  .question-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+
+  .module-tag {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #86efac;
+    background: rgba(22, 163, 74, 0.18);
+    border: 1px solid rgba(74, 222, 128, 0.3);
+    padding: 4px 10px;
+    border-radius: 8px;
+  }
+
+  .surprise-active-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 0.78rem;
+    font-weight: 800;
+    color: #142218;
+    background: var(--accent);
+    padding: 4px 10px;
+    border-radius: 8px;
+    animation: pulseBadge 1.5s infinite;
+  }
+
+  @keyframes pulseBadge {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.04); }
+  }
+
+  .question-text {
+    font-size: clamp(1.06rem, 3.8vw, 1.24rem);
+    font-weight: 700;
+    color: var(--text-main);
+    word-break: break-word;
+  }
+
+  /* Opciones */
+  .options-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+
+  .option-btn {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    width: 100%;
+    min-height: 62px;
+    padding: 12px 16px;
+    background: var(--bg-card);
+    border: 2px solid var(--border);
+    border-radius: var(--radius);
+    color: var(--text-main);
+    font-family: inherit;
+    font-size: 0.98rem;
+    font-weight: 600;
+    text-align: left;
+    cursor: pointer;
+    transition: transform 0.12s ease, border-color 0.2s ease, background-color 0.2s ease;
+    box-shadow: 0 4px 12px rgba(2, 10, 7, 0.35);
+  }
+
+  .option-btn:hover:not(:disabled) {
+    background: var(--bg-card-hover);
+    border-color: var(--accent);
+  }
+
+  .option-btn:active:not(:disabled) {
+    transform: scale(0.985);
+  }
+
+  .option-btn:disabled {
+    cursor: default;
+  }
+
+  .option-letter {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, rgba(220, 38, 38, 0.28), rgba(22, 163, 74, 0.28));
+    border: 1px solid rgba(250, 204, 21, 0.35);
+    color: var(--accent-soft);
+    font-weight: 800;
+    font-size: 0.92rem;
+  }
+
+  .option-text {
+    flex: 1;
+    word-break: break-word;
+  }
+
+  .option-btn.correct {
+    background: var(--success-bg);
+    border-color: var(--success);
+    color: #ffffff;
+  }
+
+  .option-btn.correct .option-letter {
+    background: var(--success);
+    border-color: var(--success);
+    color: #062814;
+  }
+
+  .option-btn.wrong {
+    background: var(--error-bg);
+    border-color: var(--error);
+    color: #ffffff;
+  }
+
+  .option-btn.wrong .option-letter {
+    background: var(--error);
+    border-color: var(--error);
+    color: #ffffff;
+  }
+
+  .option-btn.eliminated {
+    opacity: 0.28;
+    text-decoration: line-through;
+    pointer-events: none;
+  }
+
+  /* Retroalimentación */
+  .feedback-area {
+    display: none;
+    flex-direction: column;
+    gap: 12px;
+    animation: fadeIn 0.25s ease-out;
+  }
+
+  .feedback-area.visible {
+    display: flex;
+  }
+
+  .feedback-banner {
+    border-radius: var(--radius);
+    padding: 16px;
+    border: 1px solid transparent;
+  }
+
+  .feedback-banner.success {
+    background: var(--success-bg);
+    border-color: var(--success);
+  }
+
+  .feedback-banner.error {
+    background: var(--error-bg);
+    border-color: var(--error);
+  }
+
+  .feedback-title {
+    font-size: 1.1rem;
+    font-weight: 800;
+    margin-bottom: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .feedback-banner.success .feedback-title { color: var(--success); }
+  .feedback-banner.error .feedback-title { color: #ff8fa3; }
+
+  .feedback-sub {
+    font-size: 0.92rem;
+    color: var(--text-main);
+  }
+
+  .explanation-box {
+    background: #173026;
+    border-left: 4px solid var(--accent);
+    border-radius: 12px;
+    padding: 14px 16px;
+  }
+
+  .explanation-label {
+    font-size: 0.78rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--accent-soft);
+    margin-bottom: 5px;
+  }
+
+  .explanation-text {
+    font-size: 0.93rem;
+    color: #f0fdf4;
+  }
+
+  .joke-card {
+    background: linear-gradient(135deg, rgba(220, 38, 38, 0.22), rgba(22, 163, 74, 0.22));
+    border: 1px solid rgba(250, 204, 21, 0.45);
+    border-radius: 14px;
+    padding: 14px 16px;
+  }
+
+  .joke-header {
+    font-size: 0.82rem;
+    font-weight: 800;
+    color: var(--accent-soft);
+    margin-bottom: 4px;
+  }
+
+  .joke-body {
+    font-size: 0.92rem;
+    color: var(--text-main);
+  }
+
+  .chest-toast {
+    background: linear-gradient(135deg, rgba(250, 204, 21, 0.24), rgba(220, 38, 38, 0.24));
+    border: 1px solid var(--accent);
+    border-radius: 14px;
+    padding: 12px 16px;
+    font-weight: 800;
+    color: var(--accent-soft);
+    text-align: center;
+    font-size: 0.96rem;
+  }
+
+  /* Barra inferior fija (zona del pulgar) */
+  .bottom-bar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
+    background: linear-gradient(to top, var(--bg-dark) 75%, rgba(9, 24, 18, 0));
+    z-index: 40;
+    display: flex;
+    justify-content: center;
+  }
+
+  .bottom-bar-inner {
+    width: 100%;
+    max-width: 648px;
+  }
+
+  .primary-btn {
+    width: 100%;
+    min-height: 60px;
+    border: none;
+    border-radius: var(--radius);
+    background: linear-gradient(135deg, var(--secondary), #b91c1c 45%, var(--primary));
+    color: #fffbeb;
+    font-family: inherit;
+    font-size: 1.05rem;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+    cursor: pointer;
+    box-shadow: 0 8px 24px var(--primary-glow), 0 4px 16px rgba(220, 38, 38, 0.35);
+    transition: transform 0.12s ease, opacity 0.2s ease, filter 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    border-bottom: 3px solid var(--accent);
+  }
+
+  .primary-btn:hover:not(:disabled) {
+    filter: brightness(1.08);
+  }
+
+  .primary-btn:active:not(:disabled) {
+    transform: scale(0.985);
+  }
+
+  .primary-btn.hidden {
+    display: none;
+  }
+
+  /* Modal Sorpresa Pre-pregunta */
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(5, 14, 10, 0.88);
+    backdrop-filter: blur(6px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    z-index: 100;
+    animation: fadeIn 0.25s ease-out;
+  }
+
+  .modal-overlay.active {
+    display: flex;
+  }
+
+  .modal-card {
+    background: var(--bg-card);
+    border: 2px solid var(--accent);
+    border-radius: 24px;
+    padding: 28px 22px;
+    max-width: 400px;
+    width: 100%;
+    text-align: center;
+    box-shadow: 0 0 40px rgba(250, 204, 21, 0.28), 0 0 24px rgba(220, 38, 38, 0.3);
+  }
+
+  .modal-icon {
+    font-size: 54px;
+    margin-bottom: 12px;
+    display: inline-block;
+  }
+
+  .modal-title {
+    font-size: 1.35rem;
+    font-weight: 800;
+    color: var(--accent);
+    margin-bottom: 8px;
+  }
+
+  .modal-desc {
+    color: var(--text-main);
+    font-size: 0.96rem;
+    margin-bottom: 22px;
+  }
+
+  /* Pantalla Final */
+  .results-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    padding: 28px 20px;
+    margin: auto 0;
+    text-align: center;
+    box-shadow: var(--shadow);
+  }
+
+  .result-trophy {
+    font-size: 56px;
+    margin-bottom: 10px;
+  }
+
+  .result-score-big {
+    font-size: 2.6rem;
+    font-weight: 900;
+    background: linear-gradient(90deg, var(--accent), #ffffff, var(--primary-light));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    line-height: 1.1;
+    margin: 8px 0 4px;
+  }
+
+  .result-subtitle {
+    color: var(--text-muted);
+    font-size: 0.92rem;
+    margin-bottom: 20px;
+  }
+
+  .metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+
+  .metric-box {
+    background: rgba(22, 163, 74, 0.12);
+    border: 1px solid rgba(250, 204, 21, 0.25);
+    border-radius: 14px;
+    padding: 14px 10px;
+  }
+
+  .metric-val {
+    font-size: 1.35rem;
+    font-weight: 800;
+    color: #fef9c3;
+  }
+
+  .metric-lbl {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    margin-top: 2px;
+  }
+
+  .motivation-box {
+    background: linear-gradient(135deg, rgba(220, 38, 38, 0.2), rgba(22, 163, 74, 0.22));
+    border: 1px solid rgba(250, 204, 21, 0.42);
+    border-radius: 14px;
+    padding: 14px 16px;
+    font-size: 0.96rem;
+    font-weight: 600;
+    color: #fefce8;
+  }
+
+  /* Canvas Confeti */
+  #confetti-canvas {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 90;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+</style>
+</head>
+<body>
+
+<canvas id="confetti-canvas"></canvas>
+
+<div class="app-shell">
+  <!-- PANTALLA 1: BIENVENIDA -->
+  <section id="screen-welcome" class="screen active" aria-labelledby="game-title">
+    <div class="welcome-card">
+      <div class="logo-badge" aria-hidden="true">🎄</div>
+      <div class="course-pill">Edición Navidad · IFCD0110</div>
+      <h1 id="game-title">Repaso Navideño HTML5 y CSS</h1>
+      <p class="welcome-desc">
+        Un repaso voluntario y festivo para estas vacaciones: 40 preguntas (20 de HTML y 20 de CSS) con explicaciones, sorpresas y humor navideño.
+      </p>
+      <div class="tags-container">
+        <span class="topic-tag">❄️ Bloque 1: HTML (20)</span>
+        <span class="topic-tag">🎁 Bloque 2: CSS (20)</span>
+        <span class="topic-tag">✨ Comodines y cofres</span>
+        <span class="topic-tag">🎅 Chistes de código</span>
+      </div>
+      <div class="notice-box">
+        🎲 <strong>Orden 100% Aleatorio:</strong> Tanto las 40 preguntas como sus opciones (A, B, C, D) se mezclan al iniciar y en cada reintento.
+      </div>
+    </div>
+  </section>
+
+  <!-- PANTALLA 2: JUEGO -->
+  <section id="screen-game" class="screen" aria-live="polite">
+    <header class="game-header">
+      <div class="stats-row">
+        <span id="progress-text" class="progress-label">Pregunta 1 de 40</span>
+        <div class="badges-group">
+          <span id="streak-badge" class="stat-pill streak-pill" title="Racha y multiplicador">🎄 0 (×1)</span>
+          <span id="score-badge" class="stat-pill score-pill">🎁 0 pts</span>
+        </div>
+      </div>
+      <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress-bar-container">
+        <div id="progress-fill" class="progress-fill"></div>
+      </div>
+    </header>
+
+    <article class="question-card">
+      <div class="question-meta">
+        <span id="question-topic" class="module-tag">IFCD0110 · Repaso</span>
+        <span id="active-surprise-tag" class="surprise-active-badge" style="display:none;"></span>
+      </div>
+      <h2 id="question-text" class="question-text"></h2>
+    </article>
+
+    <div id="options-container" class="options-grid" role="group" aria-label="Opciones de respuesta"></div>
+
+    <div id="feedback-area" class="feedback-area">
+      <div id="feedback-banner" class="feedback-banner">
+        <div class="feedback-title">
+          <span id="feedback-heading"></span>
+          <span id="feedback-points"></span>
+        </div>
+        <p id="feedback-subtext" class="feedback-sub"></p>
+      </div>
+
+      <div id="chest-toast" class="chest-toast" style="display:none;"></div>
+
+      <div class="explanation-box">
+        <div class="explanation-label">💡 Explicación didáctica</div>
+        <div id="explanation-text" class="explanation-text"></div>
+      </div>
+
+      <div id="joke-card" class="joke-card" style="display:none;">
+        <div class="joke-header">🎅 Pausa de humor navideño</div>
+        <div id="joke-text" class="joke-body"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PANTALLA 3: FINAL -->
+  <section id="screen-results" class="screen" aria-labelledby="results-title">
+    <div class="results-card">
+      <div id="result-trophy" class="result-trophy" aria-hidden="true">🎄</div>
+      <div class="course-pill">Resultados Finales · Navidad IFCD0110</div>
+      <h1 id="results-title">¡Repaso Completado!</h1>
+      <div id="final-score" class="result-score-big">0 pts</div>
+      <p class="result-subtitle">Puntuación total acumulada</p>
+
+      <div class="metrics-grid">
+        <div class="metric-box">
+          <div id="metric-accuracy" class="metric-val">0%</div>
+          <div class="metric-lbl">Porcentaje de aciertos</div>
+        </div>
+        <div class="metric-box">
+          <div id="metric-fraction" class="metric-val">0 / 40</div>
+          <div class="metric-lbl">Aciertos / Total</div>
+        </div>
+        <div class="metric-box">
+          <div id="metric-streak" class="metric-val">0</div>
+          <div class="metric-lbl">Mejor racha</div>
+        </div>
+        <div class="metric-box">
+          <div id="metric-surprises" class="metric-val">0</div>
+          <div class="metric-lbl">Sorpresas encontradas</div>
+        </div>
+      </div>
+
+      <div id="motivation-box" class="motivation-box"></div>
+    </div>
+  </section>
+
+  <!-- BOTÓN DE ACCIÓN PRINCIPAL FIJO -->
+  <div class="bottom-bar">
+    <div class="bottom-bar-inner">
+      <button id="btn-start" class="primary-btn" type="button">🎄 Iniciar Repaso Navideño</button>
+      <button id="btn-next" class="primary-btn hidden" type="button">Siguiente Pregunta ➔</button>
+      <button id="btn-restart" class="primary-btn hidden" type="button">🔄 Reintentar Repaso</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL SORPRESA PRE-PREGUNTA -->
+<div id="surprise-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+  <div class="modal-card">
+    <div id="modal-icon" class="modal-icon">🎁</div>
+    <h3 id="modal-title" class="modal-title">¡Sorpresa Navideña!</h3>
+    <p id="modal-desc" class="modal-desc"></p>
+    <button id="btn-modal-go" class="primary-btn" type="button">¡Vamos!</button>
+  </div>
+</div>
+
+<script>
+(() => {
+  const QUESTIONS = [
+    // Bloque 1: HTML (20 preguntas)
+    {
+      topic: "Bloque 1 · HTML",
+      question: "¿Qué función cumple <!DOCTYPE html> al inicio de un documento?",
+      options: [
+        "Activa el modo estándar de renderizado HTML5 y evita modos antiguos de compatibilidad.",
+        "Importa automáticamente una hoja de estilos externa llamada html.css.",
+        "Declara el idioma español para los lectores de pantalla.",
+        "Define el ancho de la ventana gráfica en dispositivos móviles."
+      ],
+      correctIndex: 0,
+      explanation: "Indica al navegador que use el estándar HTML5 en modo estándar."
+    },
+    {
+      topic: "Bloque 1 · HTML",
+      question: "¿Para qué sirve <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">?",
+      options: [
+        "Bloquea el zoom del usuario en tablets y ordenadores.",
+        "Adapta el ancho del lienzo al dispositivo y fija la escala inicial al 100 %.",
+        "Sustituye a <link rel=\"stylesheet\"> en proyectos pequeños.",
+        "Cambia la codificación de caracteres a UTF-8."
+      ],
+      correctIndex: 1,
+      explanation: "Permite que el diseño se ajuste al ancho real de móviles, tablets y escritorio."
+    },
+    {
+      topic: "Bloque 1 · HTML",
+      question: "Si un <label for=\"cafeteria-extra\"> apunta a un id que no existe, ¿qué ocurre?",
+      options: [
+        "El navegador impide enviar el formulario por error de sintaxis.",
+        "El checkbox desaparece del DOM al cargar la página.",
+        "Hacer clic en el texto de la etiqueta no activa ni alterna el control asociado.",
+        "El atributo checked se ignora automáticamente."
+      ],
+      correctIndex: 2,
+      explanation: "Sin correspondencia exacta entre for e id, la etiqueta no vincula el control."
+    },
+    {
+      topic: "Bloque 1 · HTML",
+      question: "¿Qué atributo de <input type=\"radio\"> agrupa las opciones para que solo pueda elegirse una?",
+      options: [
+        "id",
+        "value",
+        "name",
+        "placeholder"
+      ],
+      correctIndex: 2,
+      explanation: "Compartir name crea el grupo excluyente de botones de radio."
+    },
+    {
+      topic: "Bloque 1 · HTML",
+      question: "¿Qué logra target=\"_blank\" en <a href=\"archivos/radiografias.pdf\" target=\"_blank\">?",
+      options: [
+        "Descarga el PDF obligatoriamente sin mostrarlo.",
+        "Abre el documento en una pestaña o ventana nueva.",
+        "Valida que el archivo exista antes de renderizar la tabla.",
+        "Incrusta el PDF dentro de la celda con object-fit: cover."
+      ],
+      correctIndex: 1,
+      explanation: "Evita sacar al usuario de la vista actual abriendo el destino en otra pestaña."
+    },
+    {
+      topic: "Bloque 1 · HTML",
+      question: "¿Qué diferencia principal hay entre id y name en un <input> de formulario?",
+      options: [
+        "id identifica el dato al enviarlo; name sirve para el CSS.",
+        "Ambos son idénticos y se pueden intercambiar sin efectos.",
+        "name solo funciona en <textarea> y id solo en <select>.",
+        "id vincula el control con <label for=\"...\"> (y anclas); name nombra la clave enviada al procesar el formulario."
+      ],
+      correctIndex: 3,
+      explanation: "id es para referencia/accesibilidad en el documento; name es para el envío de datos."
+    },
+    {
+      topic: "Bloque 1 · HTML",
+      question: "¿Por qué se recomienda <thead> y <tbody> en tablas como .tabla-paciente o .tabla-tarifas?",
+      options: [
+        "Porque sin ellos CSS no puede aplicar border-collapse: collapse.",
+        "Estructuran semánticamente cabecera y datos para accesibilidad, mantenimiento y selectores.",
+        "Convierten la tabla en un contenedor Flexbox automático.",
+        "Evitan que las celdas <td> necesiten padding."
+      ],
+      correctIndex: 1,
+      explanation: "Separan con claridad los encabezados de columna del cuerpo de registros."
+    },
+    {
+      topic: "Bloque 1 · HTML",
+      question: "¿Qué hace required en <input type=\"text\" id=\"txtMedico\" required>?",
+      options: [
+        "Impide el envío nativo del formulario si el campo queda vacío.",
+        "Rellena automáticamente el campo con el placeholder.",
+        "Convierte el campo en un selector desplegable.",
+        "Desactiva el botón type=\"reset\"."
+      ],
+      correctIndex: 0,
+      explanation: "Activa la validación HTML5 del navegador para exigir un valor antes de enviar."
+    },
+    {
+      topic: "Bloque 1 · HTML",
+      question: "¿Qué ventaja aporta <select> frente a un <input type=\"text\"> para elegir un servicio?",
+      options: [
+        "Permite escribir párrafos multilínea con rows.",
+        "Envía los datos por GET sin recargar la página.",
+        "Restringe la selección a opciones predefinidas y reduce errores tipográficos.",
+        "Elimina la necesidad de usar <label>."
+      ],
+      correctIndex: 2,
+      explanation: "Estandariza los valores posibles mediante <option>."
+    },
+    {
+      topic: "Bloque 1 · HTML",
+      question: "¿Qué efecto tiene <button type=\"reset\"> dentro de un <form>?",
+      options: [
+        "Borra el archivo CSS enlazado.",
+        "Restablece los controles del formulario a sus valores iniciales.",
+        "Envía el formulario ignorando required.",
+        "Abre una ventana de confirmación del servidor."
+      ],
+      correctIndex: 1,
+      explanation: "Devuelve los campos al estado con el que cargó el formulario."
+    },
+    {
+      topic: "Bloque 1 · HTML",
+      question: "¿Qué representa un carácter > sobrante tras </html>?",
+      options: [
+        "Una directiva de cierre de comentario CSS.",
+        "Un error de codificación UTF-8 en el <title>.",
+        "Un cierre de <head> duplicado.",
+        "Texto residual fuera de lugar que puede asomar en el renderizado."
+      ],
+      correctIndex: 3,
+      explanation: "Cualquier carácter fuera de una etiqueta válida puede pintarse como texto suelto."
+    },
+    {
+      topic: "Bloque 1 · HTML",
+      question: "¿Cuál es el propósito del atributo alt en <img>?",
+      options: [
+        "Definir la altura mínima de la imagen en píxeles.",
+        "Proporcionar texto alternativo accesible y visible si la imagen no carga.",
+        "Forzar el recorte circular de la fotografía.",
+        "Indicar la carpeta donde buscar el archivo .css."
+      ],
+      correctIndex: 1,
+      explanation: "Es clave para lectores de pantalla y para entender qué iba ahí si falla la ruta."
+    },
+    {
+      topic: "Bloque 1 · HTML",
+      question: "¿Qué etiqueta semántica es más adecuada para el bloque principal de enlaces de un sitio?",
+      options: [
+        "<aside>",
+        "<hr>",
+        "<nav>",
+        "<b>"
+      ],
+      correctIndex: 2,
+      explanation: "<nav> marca explícitamente la navegación principal."
+    },
+    {
+      topic: "Bloque 1 · HTML",
+      question: "¿Qué ocurre si una imagen en src=\"Cachorro-golden-retriever.jpg\" no existe en esa ruta?",
+      options: [
+        "El navegador muestra el icono de imagen rota y el texto de alt.",
+        "El CSS reescribe src con una imagen por defecto del sistema.",
+        "Se detiene la carga de la hoja de estilos externa.",
+        "El <main> colapsa a 0px de alto."
+      ],
+      correctIndex: 0,
+      explanation: "El navegador notifica la carga fallida con el icono roto y el texto alternativo."
+    },
+    {
+      topic: "Bloque 1 · HTML",
+      question: "¿Para qué sirve rows=\"4\" en <textarea id=\"txtObservaciones\" rows=\"4\">?",
+      options: [
+        "Limita el formulario a cuatro envíos por sesión.",
+        "Establece una altura inicial aproximada de cuatro líneas de texto.",
+        "Añade cuatro columnas dentro del área de texto.",
+        "Impide que el usuario redimensione el campo."
+      ],
+      correctIndex: 1,
+      explanation: "Define el alto visible inicial en filas de texto."
+    },
+    {
+      topic: "Bloque 1 · HTML",
+      question: "¿Qué indica lang=\"es\" en la etiqueta <html>?",
+      options: [
+        "Traduce automáticamente los placeholder al español.",
+        "Cambia la zona horaria de los <input type=\"date\">.",
+        "Obliga a usar comillas latinas en el CSS.",
+        "Declara el idioma principal del documento para buscadores, validación y lectores de pantalla."
+      ],
+      correctIndex: 3,
+      explanation: "Ayuda a sintetizadores de voz, correctores y motores de búsqueda."
+    },
+    {
+      topic: "Bloque 1 · HTML",
+      question: "¿Por qué conviene usar <link rel=\"stylesheet\" href=\"...\"> en lugar de style=\"...\" en línea?",
+      options: [
+        "Separa estructura y presentación, facilita el mantenimiento y evita duplicar reglas.",
+        "Porque los atributos style no funcionan en <header> ni <main>.",
+        "Porque <link> desactiva la cascada de CSS.",
+        "Para poder prescindir de <!DOCTYPE html>."
+      ],
+      correctIndex: 0,
+      explanation: "Centraliza los cambios estéticos en un único archivo reutilizable."
+    },
+    {
+      topic: "Bloque 1 · HTML",
+      question: "¿Qué diferencia semántica hay entre <strong> y <b>?",
+      options: [
+        "<b> es obligatorio dentro de <table> y <strong> no.",
+        "<strong> indica importancia o énfasis semántico; <b> es puramente tipográfico/visual.",
+        "<strong> siempre aplica color azul celeste.",
+        "No existe ninguna diferencia en HTML5."
+      ],
+      correctIndex: 1,
+      explanation: "<strong> aporta semántica de relevancia; <b> solo resalta tipográficamente."
+    },
+    {
+      topic: "Bloque 1 · HTML",
+      question: "¿Qué hace checked en <input id=\"cafeteria\" type=\"checkbox\" checked>?",
+      options: [
+        "Bloquea la casilla para que nadie pueda desmarcarla.",
+        "Marca la casilla por defecto al cargar la página.",
+        "Cambia el control a un selector de fecha.",
+        "Asocia el label sin necesidad de for."
+      ],
+      correctIndex: 1,
+      explanation: "Establece el estado inicial marcado (y es el valor al que vuelve reset)."
+    },
+    {
+      topic: "Bloque 1 · HTML",
+      question: "¿Qué elemento HTML es el más apropiado para el contenido único y central de una página?",
+      options: [
+        "<meta>",
+        "<tfoot>",
+        "<link>",
+        "<main>"
+      ],
+      correctIndex: 3,
+      explanation: "Representa el núcleo principal del documento, excluyendo cabeceras o menús repetidos."
+    },
+
+    // Bloque 2: CSS (20 preguntas)
+    {
+      topic: "Bloque 2 · CSS",
+      question: "¿Qué consigue box-sizing: border-box; en el selector universal *?",
+      options: [
+        "Que padding y border se incluyan dentro del width/height calculado.",
+        "Que desaparezcan todos los bordes de tablas y formularios.",
+        "Que los márgenes verticales se sumen sin colapsar.",
+        "Que las imágenes ignoren max-width: 100%."
+      ],
+      correctIndex: 0,
+      explanation: "Evita que el relleno o el borde engorden la caja más allá del ancho previsto."
+    },
+    {
+      topic: "Bloque 2 · CSS",
+      question: "¿Para qué sirve z-index: 1000; en una cabecera con position: fixed;?",
+      options: [
+        "Centra la barra horizontalmente sin width: 100%.",
+        "Evita que el contenido al hacer scroll se superponga por encima de la cabecera.",
+        "Ajusta la opacidad del fondo al 10 %.",
+        "Convierte el menú en una lista vertical."
+      ],
+      correctIndex: 1,
+      explanation: "Sitúa la barra en un plano superior para que no quede tapada por tarjetas o textos."
+    },
+    {
+      topic: "Bloque 2 · CSS",
+      question: "Si body tiene display: flex; flex-direction: column; min-height: 100vh;, ¿qué hace flex: 1; en .contenedor-principal?",
+      options: [
+        "Fija la altura de la tarjeta a 1px.",
+        "Coloca el contenedor a la izquierda de la cabecera.",
+        "Hace que el contenedor ocupe el espacio vertical restante del body.",
+        "Desactiva el salto de línea de flex-wrap."
+      ],
+      correctIndex: 2,
+      explanation: "Absorbe el alto libre restante del eje vertical para centrar o repartir mejor."
+    },
+    {
+      topic: "Bloque 2 · CSS",
+      question: "¿Qué provoca order: -1; en .btn-primario dentro de un contenedor Flexbox?",
+      options: [
+        "Oculta el botón Confirmar detrás de Limpiar.",
+        "Cambiar el color del botón a gris transparente.",
+        "Alinea los botones al centro vertical.",
+        "Muestra Confirmar a la izquierda de Limpiar aunque en el HTML vaya después."
+      ],
+      correctIndex: 3,
+      explanation: "Cambia el orden visual de los ítems flex sin alterar el orden del DOM."
+    },
+    {
+      topic: "Bloque 2 · CSS",
+      question: "¿Qué combinación logra un retrato circular sin deformar en .foto-perro?",
+      options: [
+        "width: 130px; height: 130px; object-fit: cover; border-radius: 50%;",
+        "max-width: 130px; border-radius: 12px; float: right;",
+        "width: 100%; height: auto; border-collapse: collapse;",
+        "display: none; border-radius: 100%;"
+      ],
+      correctIndex: 0,
+      explanation: "Dimensiones iguales, object-fit: cover para encuadrar y 50% para el círculo."
+    },
+    {
+      topic: "Bloque 2 · CSS",
+      question: "¿Qué hace border-collapse: collapse; en una <table>?",
+      options: [
+        "Oculta los encabezados <th>.",
+        "Fusiona los bordes dobles de la tabla en una única línea fina.",
+        "Alinea el texto de todas las celdas a la derecha.",
+        "Permite redimensionar la tabla con el ratón."
+      ],
+      correctIndex: 1,
+      explanation: "Elimina la separación doble heredada entre celdas contiguas."
+    },
+    {
+      topic: "Bloque 2 · CSS",
+      question: "¿Por qué se usa overflow: hidden; junto con border-radius: 8px; en una tabla?",
+      options: [
+        "Para habilitar el scroll horizontal dentro de cada <td>.",
+        "Para impedir que el placeholder se muestre en los inputs.",
+        "Para recortar los fondos internos (como la cabecera) y respetar las esquinas redondeadas.",
+        "Para eliminar el gap entre filas."
+      ],
+      correctIndex: 2,
+      explanation: "Evita que el color de <th> o <tr> sobresalga por las esquinas curvadas."
+    },
+    {
+      topic: "Bloque 2 · CSS",
+      question: "¿Qué efecto produce resize: vertical; en un <textarea>?",
+      options: [
+        "Bloquea por completo cualquier cambio de tamaño.",
+        "Permite estirar el área de texto hacia arriba/abajo, pero no hacia los lados.",
+        "Hace que el textarea crezca automáticamente al pulsar :hover.",
+        "Centra el texto en vertical dentro del recuadro."
+      ],
+      correctIndex: 1,
+      explanation: "Conserva el ancho de la tarjeta evitando desbordes horizontales."
+    },
+    {
+      topic: "Bloque 2 · CSS",
+      question: "¿Qué significa font-family: inherit; en input, select y textarea?",
+      options: [
+        "Que el control hereda la familia tipográfica del elemento padre en lugar de usar la fuente por defecto del navegador.",
+        "Que el texto se muestra siempre en cursiva.",
+        "Que el tamaño de letra se ajusta al 100 % del viewport.",
+        "Que se anula color y border."
+      ],
+      correctIndex: 0,
+      explanation: "Unifica la tipografía de los formularios con el resto de la interfaz."
+    },
+    {
+      topic: "Bloque 2 · CSS",
+      question: "¿Qué selecciona .tabla-tarifas tbody tr:nth-child(odd)?",
+      options: [
+        "Únicamente la primera columna de cada fila.",
+        "Las filas impares del cuerpo de la tabla para aplicar el efecto cebra.",
+        "La cabecera <thead> cuando se pasa el ratón.",
+        "Las celdas con clase .celda-precio."
+      ],
+      correctIndex: 1,
+      explanation: "Alterna el fondo de las filas impares dentro de <tbody>."
+    },
+    {
+      topic: "Bloque 2 · CSS",
+      question: "¿Qué hace justify-content: space-between; en una cabecera Flexbox con logo y menú?",
+      options: [
+        "Apila el logotipo y la navegación en columna.",
+        "Centra ambos bloques pegados en el medio.",
+        "Reparte el espacio dejando el logotipo a un extremo y la navegación al otro.",
+        "Oculta el menú en pantallas menores de 800px."
+      ],
+      correctIndex: 2,
+      explanation: "Separa al máximo el primer y el último elemento del eje principal."
+    },
+    {
+      topic: "Bloque 2 · CSS",
+      question: "¿Qué ocurre al aplicar flex: 1; a dos columnas hermanas en una sección Flexbox?",
+      options: [
+        "La columna izquierda ocupa el 80 % y la derecha el 20 %.",
+        "Ambas columnas se reparten el ancho disponible de forma equitativa (con el gap correspondiente).",
+        "Se superponen una encima de la otra.",
+        "Se desactiva display: flex."
+      ],
+      correctIndex: 1,
+      explanation: "Distribuye de manera simétrica el espacio libre entre ambos bloques."
+    },
+    {
+      topic: "Bloque 2 · CSS",
+      question: "¿Para qué sirve margin: 0 auto; en un bloque con max-width definido?",
+      options: [
+        "Centra el bloque horizontalmente repartiendo el espacio sobrante a ambos lados.",
+        "Elimina el padding superior de body.",
+        "Aplica un borde punteado alrededor de la imagen.",
+        "Fija la imagen en la esquina superior izquierda."
+      ],
+      correctIndex: 0,
+      explanation: "Es el centrado clásico horizontal de bloques sin usar etiquetas obsoletas."
+    },
+    {
+      topic: "Bloque 2 · CSS",
+      question: "¿Qué diferencia hay entre :focus y :hover en los campos de un formulario?",
+      options: [
+        ":focus solo funciona en botones; :hover solo en select.",
+        ":hover se activa al pasar el cursor; :focus al enfocar el control (clic o teclado).",
+        ":focus cambia el idioma del documento; :hover valida email.",
+        "No hay diferencia: son alias del mismo selector."
+      ],
+      correctIndex: 1,
+      explanation: "Reflejan dos estados distintos de interacción (puntero vs. foco activo)."
+    },
+    {
+      topic: "Bloque 2 · CSS",
+      question: "¿Qué hace transition: border-color 0.2s ease; en un input?",
+      options: [
+        "Retrasa la aparición del texto del placeholder 0,2 segundos.",
+        "Amplía el borde un 20 % al enfocar.",
+        "Suaviza el cambio de color del borde durante 0,2 segundos.",
+        "Cancela la animación en dispositivos táctiles."
+      ],
+      correctIndex: 2,
+      explanation: "Anima de forma progresiva el paso entre el borde en reposo y el de :focus."
+    },
+    {
+      topic: "Bloque 2 · CSS",
+      question: "En img:hover, ¿qué hace transform: scale(1.03);?",
+      options: [
+        "Rota la imagen 1,03 grados.",
+        "Amplía ligeramente la foto un 3 % para dar efecto lupa.",
+        "Invierte los colores de la fotografía.",
+        "Reduce la imagen al 1,03 % de su tamaño."
+      ],
+      correctIndex: 1,
+      explanation: "Aplica un zoom sutil al pasar el ratón sin modificar el flujo base."
+    },
+    {
+      topic: "Bloque 2 · CSS",
+      question: "¿Por qué un contenedor necesita padding-top mayor cuando hay una cabecera fixed de 75px?",
+      options: [
+        "Para que la cabecera fija no tape el inicio del contenido al cargar o desplazarse.",
+        "Para que z-index funcione en body.",
+        "Porque min-height: 100vh resta 75px automáticamente.",
+        "Para centrar el texto con text-align: justify."
+      ],
+      correctIndex: 0,
+      explanation: "Compensa el espacio que queda «por debajo» de la barra fija."
+    },
+    {
+      topic: "Bloque 2 · CSS",
+      question: "¿Qué hace flex-wrap: wrap; en un formulario flexible?",
+      options: [
+        "Impide que los campos salgan de la pantalla añadiendo overflow: hidden.",
+        "Fuerza a que todos los campos midan exactamente 180px sin crecer.",
+        "Permite que los campos salten a una nueva fila cuando no caben en el ancho disponible.",
+        "Alinea los botones a la derecha con flex-end."
+      ],
+      correctIndex: 2,
+      explanation: "Facilita la adaptación a pantallas estrechas sin desbordar la fila."
+    },
+    {
+      topic: "Bloque 2 · CSS",
+      question: "¿Qué precaución conviene tener al usar outline: none; en un campo de formulario?",
+      options: [
+        "Quitar el contorno por defecto del navegador; conviene compensarlo con un :focus visible (como border-color o box-shadow) por accesibilidad.",
+        "Oculta el borde inferior de la tabla.",
+        "Desactiva la validación required en HTML5.",
+        "Hace transparente el fondo del input."
+      ],
+      correctIndex: 0,
+      explanation: "Garantiza que quien navega con teclado siga viendo qué campo está activo."
+    },
+    {
+      topic: "Bloque 2 · CSS",
+      question: "¿Qué criterio se recomienda para el uso de !important en CSS?",
+      options: [
+        "Usarlo en todas las reglas para acelerar el renderizado.",
+        "Sustituirlo por display: none.",
+        "Evitar abusar de él y usarlo solo de forma puntual cuando se necesita ganar una regla heredada o de menor especificidad.",
+        "Moverlo siempre al selector *."
+      ],
+      correctIndex: 2,
+      explanation: "Preserva la predictibilidad de la cascada y facilita depurar estilos."
+    }
+  ];
+
+  const JOKES = [
+    "— Papá Noel, este año solo pido una cosa en CSS: que `margin: 0 auto;` centre el trineo a la primera.",
+    "Los elfos intentaron usar `display: none;` para esconder los regalos... y ahora nadie encuentra el saco en el DOM.",
+    "— ¿Por qué el árbol de Navidad es como `rem`? — Porque todo cuelga de la raíz, y si cambias la estrella de arriba, cambia la escala.",
+    "En Nochebuena, el cuñado pregunta: «¿Tú qué haces con `display: flex;`?». Y tú respondes: «Repartir el espacio... menos el turrón».",
+    "— ¿Qué le dice un `div` a un copo de nieve? — «Tú tienes `position: fixed;`, yo sigo en el flujo normal».",
+    "Si pones `overflow: hidden;` en la cena de Navidad, no desaparecen los platos, solo se recorta lo que sobra por las esquinas.",
+    "Un reno le dice a Rudolf: «Con esa nariz tienes más `z-index` que toda la cabecera».",
+    "— ¿Cuál es el villancico favorito de un maquetador? — *Box-sizing, border-box, en mi CSS...*"
+  ];
+
+  const CHEER_MESSAGES = [
+    "¡Ho, ho, ho! Respuesta clavada bajo el árbol.",
+    "¡Nivel elfo mayor! Código limpio y sin un solo bug.",
+    "¡Brillante! Ni el Grinch te quita este acierto.",
+    "¡Fino como la nieve! Has acertado a la primera.",
+    "¡Regalo desbloqueado! Dominas HTML y CSS."
+  ];
+
+  const SURPRISE_TYPES = [
+    {
+      id: "double",
+      icon: "⚡",
+      title: "¡Pregunta Doble Navideña!",
+      badge: "⚡ Puntos ×2",
+      desc: "Si aciertas esta pregunta, ¡los puntos ganados se multiplican por 2!"
+    },
+    {
+      id: "fifty",
+      icon: "🎁",
+      title: "¡Comodín 50/50!",
+      badge: "🎁 50/50 Activo",
+      desc: "Se han eliminado automáticamente dos opciones incorrectas para ayudarte."
+    },
+    {
+      id: "shield",
+      icon: "🛡️",
+      title: "¡Escudo de Racha!",
+      badge: "🛡️ Escudo Activo",
+      desc: "Estás protegido: si fallas esta pregunta, conservarás tu racha intacta."
+    }
+  ];
+
+  let state = {
+    deck: [],
+    lastQuestionKey: "",
+    currentIndex: 0,
+    score: 0,
+    correctCount: 0,
+    streak: 0,
+    bestStreak: 0,
+    surprisesFound: 0,
+    preSurprisesUsed: 0,
+    lastPreSurpriseIndex: -99,
+    activeSurprise: null,
+    answered: false,
+    jokePool: [],
+    modalOpen: false
+  };
+
+  const screens = {
+    welcome: document.getElementById("screen-welcome"),
+    game: document.getElementById("screen-game"),
+    results: document.getElementById("screen-results")
+  };
+
+  const btnStart = document.getElementById("btn-start");
+  const btnNext = document.getElementById("btn-next");
+  const btnRestart = document.getElementById("btn-restart");
+  const progressText = document.getElementById("progress-text");
+  const streakBadge = document.getElementById("streak-badge");
+  const scoreBadge = document.getElementById("score-badge");
+  const progressFill = document.getElementById("progress-fill");
+  const progressBarContainer = document.getElementById("progress-bar-container");
+  const questionTopic = document.getElementById("question-topic");
+  const activeSurpriseTag = document.getElementById("active-surprise-tag");
+  const questionText = document.getElementById("question-text");
+  const optionsContainer = document.getElementById("options-container");
+
+  const feedbackArea = document.getElementById("feedback-area");
+  const feedbackBanner = document.getElementById("feedback-banner");
+  const feedbackHeading = document.getElementById("feedback-heading");
+  const feedbackPoints = document.getElementById("feedback-points");
+  const feedbackSubtext = document.getElementById("feedback-subtext");
+  const chestToast = document.getElementById("chest-toast");
+  const explanationText = document.getElementById("explanation-text");
+  const jokeCard = document.getElementById("joke-card");
+  const jokeText = document.getElementById("joke-text");
+
+  const surpriseModal = document.getElementById("surprise-modal");
+  const modalIcon = document.getElementById("modal-icon");
+  const modalTitle = document.getElementById("modal-title");
+  const modalDesc = document.getElementById("modal-desc");
+  const btnModalGo = document.getElementById("btn-modal-go");
+
+  function formatSafeText(raw) {
+    const escaped = String(raw)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+    return escaped.replace(/\*([^*]+)\*/g, "<em>$1</em>");
+  }
+
+  function shuffle(array) {
+    const arr = array.slice();
+    for (let i = arr.length - 1; i > 0; i--) {
+      let randVal = Math.random();
+      if (typeof window !== "undefined" && window.crypto && window.crypto.getRandomValues) {
+        const buf = new Uint32Array(1);
+        window.crypto.getRandomValues(buf);
+        randVal = buf[0] / 4294967296;
+      }
+      const j = Math.floor(randVal * (i + 1));
+      [arr[i], arr[j]] = [arr[j], arr[i]];
+    }
+    return arr;
+  }
+
+  function showScreen(name) {
+    Object.values(screens).forEach(s => s.classList.remove("active"));
+    screens[name].classList.add("active");
+
+    btnStart.classList.toggle("hidden", name !== "welcome");
+    btnNext.classList.toggle("hidden", name !== "game" || !state.answered);
+    btnRestart.classList.toggle("hidden", name !== "results");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function getMultiplier(streakCount) {
+    return Math.min(3, 1 + streakCount * 0.5);
+  }
+
+  function updateHeader() {
+    const total = state.deck.length;
+    const currentNum = state.currentIndex + 1;
+    progressText.textContent = `Pregunta ${currentNum} de ${total}`;
+    const mult = getMultiplier(state.streak);
+    streakBadge.textContent = `🎄 ${state.streak} (×${String(mult).replace(".", ",")})`;
+    scoreBadge.textContent = `🎁 ${state.score} pts`;
+
+    const pct = Math.round(((state.answered ? currentNum : state.currentIndex) / total) * 100);
+    progressFill.style.width = `${pct}%`;
+    progressBarContainer.setAttribute("aria-valuenow", String(pct));
+  }
+
+  function getNextJoke() {
+    if (state.jokePool.length === 0) {
+      state.jokePool = shuffle(JOKES);
+    }
+    return state.jokePool.pop();
+  }
+
+  function startGame() {
+    const prevFirstKey = state.lastQuestionKey;
+    let shuffledQuestions = shuffle(QUESTIONS);
+
+    if (shuffledQuestions.length > 1 && shuffledQuestions[0].question === prevFirstKey) {
+      const swapIdx = 1 + Math.floor(Math.random() * (shuffledQuestions.length - 1));
+      [shuffledQuestions[0], shuffledQuestions[swapIdx]] = [shuffledQuestions[swapIdx], shuffledQuestions[0]];
+    }
+
+    const preparedDeck = shuffledQuestions.map(q => {
+      const correctText = q.options[q.correctIndex];
+      const shuffledOptions = shuffle(q.options);
+      return {
+        topic: q.topic,
+        question: q.question,
+        options: shuffledOptions,
+        correctText: correctText,
+        explanation: q.explanation
+      };
+    });
+
+    state = {
+      deck: preparedDeck,
+      lastQuestionKey: preparedDeck.length > 0 ? preparedDeck[0].question : "",
+      currentIndex: 0,
+      score: 0,
+      correctCount: 0,
+      streak: 0,
+      bestStreak: 0,
+      surprisesFound: 0,
+      preSurprisesUsed: 0,
+      lastPreSurpriseIndex: -99,
+      activeSurprise: null,
+      answered: false,
+      jokePool: shuffle(JOKES),
+      modalOpen: false
+    };
+
+    showScreen("game");
+    prepareQuestion();
+  }
+
+  function prepareQuestion() {
+    state.answered = false;
+    state.activeSurprise = null;
+    btnNext.classList.add("hidden");
+    feedbackArea.classList.remove("visible");
+    chestToast.style.display = "none";
+    jokeCard.style.display = "none";
+    activeSurpriseTag.style.display = "none";
+
+    const idx = state.currentIndex;
+    const total = state.deck.length;
+    const maxPreSurprises = Math.floor(total / 5);
+
+    const canTriggerPreSurprise =
+      idx >= 2 &&
+      idx - state.lastPreSurpriseIndex > 1 &&
+      state.preSurprisesUsed < maxPreSurprises &&
+      Math.random() < 0.25;
+
+    renderQuestion();
+
+    if (canTriggerPreSurprise) {
+      const chosen = SURPRISE_TYPES[Math.floor(Math.random() * SURPRISE_TYPES.length)];
+      state.activeSurprise = chosen;
+      state.preSurprisesUsed++;
+      state.surprisesFound++;
+      state.lastPreSurpriseIndex = idx;
+
+      activeSurpriseTag.textContent = chosen.badge;
+      activeSurpriseTag.style.display = "inline-flex";
+
+      if (chosen.id === "fifty") {
+        applyFiftyFifty();
+      }
+
+      openSurpriseModal(chosen);
+    }
+  }
+
+  function openSurpriseModal(surprise) {
+    state.modalOpen = true;
+    modalIcon.textContent = surprise.icon;
+    modalTitle.textContent = surprise.title;
+    modalDesc.textContent = surprise.desc;
+    surpriseModal.classList.add("active");
+    btnModalGo.focus();
+  }
+
+  function closeSurpriseModal() {
+    state.modalOpen = false;
+    surpriseModal.classList.remove("active");
+  }
+
+  function renderQuestion() {
+    const q = state.deck[state.currentIndex];
+    updateHeader();
+
+    questionTopic.textContent = `IFCD0110 · ${q.topic}`;
+    questionText.innerHTML = formatSafeText(q.question);
+
+    optionsContainer.innerHTML = "";
+    const letters = ["A", "B", "C", "D"];
+
+    q.options.forEach((optText, i) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "option-btn";
+      btn.dataset.index = String(i);
+      btn.dataset.letter = letters[i];
+      btn.innerHTML = `
+        <span class="option-letter">${letters[i]}</span>
+        <span class="option-text">${formatSafeText(optText)}</span>
+      `;
+      btn.addEventListener("click", () => handleAnswer(i));
+      optionsContainer.appendChild(btn);
+    });
+  }
+
+  function applyFiftyFifty() {
+    const q = state.deck[state.currentIndex];
+    const buttons = Array.from(optionsContainer.querySelectorAll(".option-btn"));
+    const wrongButtons = buttons.filter((_, idx) => q.options[idx] !== q.correctText);
+    const toEliminate = shuffle(wrongButtons).slice(0, 2);
+    toEliminate.forEach(btn => {
+      btn.classList.add("eliminated");
+      btn.disabled = true;
+    });
+  }
+
+  function handleAnswer(selectedIndex) {
+    if (state.answered || state.modalOpen) return;
+    state.answered = true;
+
+    const q = state.deck[state.currentIndex];
+    const buttons = Array.from(optionsContainer.querySelectorAll(".option-btn"));
+    const selectedText = q.options[selectedIndex];
+    const isCorrect = selectedText === q.correctText;
+
+    buttons.forEach((btn, idx) => {
+      btn.disabled = true;
+      if (q.options[idx] === q.correctText) {
+        btn.classList.add("correct");
+      } else if (idx === selectedIndex && !isCorrect) {
+        btn.classList.add("wrong");
+      }
+    });
+
+    if (isCorrect) {
+      const mult = getMultiplier(state.streak);
+      const doubleFactor = state.activeSurprise && state.activeSurprise.id === "double" ? 2 : 1;
+      const earned = Math.round(100 * mult * doubleFactor);
+
+      state.score += earned;
+      state.correctCount++;
+      state.streak++;
+      if (state.streak > state.bestStreak) {
+        state.bestStreak = state.streak;
+      }
+
+      const cheer = CHEER_MESSAGES[Math.floor(Math.random() * CHEER_MESSAGES.length)];
+      feedbackBanner.className = "feedback-banner success";
+      feedbackHeading.textContent = "✅ ¡Correcto!";
+      feedbackPoints.textContent = `+${earned} pts`;
+      feedbackSubtext.textContent = cheer;
+
+      if (Math.random() < 0.18) {
+        const rewards = [50, 100, 150, 200];
+        const bonus = rewards[Math.floor(Math.random() * rewards.length)];
+        state.score += bonus;
+        state.surprisesFound++;
+        chestToast.textContent = `🎁 ¡Cofre navideño encontrado! +${bonus} puntos extra`;
+        chestToast.style.display = "block";
+        launchConfetti(50);
+      }
+
+      if (Math.random() < 0.17) {
+        state.surprisesFound++;
+        jokeText.innerHTML = formatSafeText(getNextJoke());
+        jokeCard.style.display = "block";
+      }
+    } else {
+      const hasShield = state.activeSurprise && state.activeSurprise.id === "shield";
+      if (!hasShield) {
+        state.streak = 0;
+      }
+
+      feedbackBanner.className = "feedback-banner error";
+      feedbackHeading.textContent = "❌ ¡Ups, no era esa!";
+      feedbackPoints.textContent = "+0 pts";
+      feedbackSubtext.innerHTML = `La respuesta correcta era: <strong>${formatSafeText(q.correctText)}</strong>. ${
+        hasShield ? "🛡️ ¡Tu escudo ha salvado la racha!" : "La racha vuelve a empezar."
+      }`;
+
+      if (Math.random() < 0.40) {
+        state.surprisesFound++;
+        jokeText.innerHTML = formatSafeText(getNextJoke());
+        jokeCard.style.display = "block";
+      }
+    }
+
+    explanationText.innerHTML = formatSafeText(q.explanation);
+    feedbackArea.classList.add("visible");
+    updateHeader();
+
+    const isLast = state.currentIndex === state.deck.length - 1;
+    btnNext.textContent = isLast ? "🏆 Ver Resultados" : "Siguiente Pregunta ➔";
+    btnNext.classList.remove("hidden");
+  }
+
+  function nextStep() {
+    if (state.currentIndex < state.deck.length - 1) {
+      state.currentIndex++;
+      prepareQuestion();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    } else {
+      showResults();
+    }
+  }
+
+  function showResults() {
+    showScreen("results");
+    const total = state.deck.length;
+    const pct = Math.round((state.correctCount / total) * 100);
+
+    document.getElementById("final-score").textContent = `${state.score} pts`;
+    document.getElementById("metric-accuracy").textContent = `${pct}%`;
+    document.getElementById("metric-fraction").textContent = `${state.correctCount} / ${total}`;
+    document.getElementById("metric-streak").textContent = `${state.bestStreak}`;
+    document.getElementById("metric-surprises").textContent = `${state.surprisesFound}`;
+
+    const trophy = document.getElementById("result-trophy");
+    const msgBox = document.getElementById("motivation-box");
+
+    if (pct >= 90) {
+      trophy.textContent = "👑";
+      msgBox.textContent = "¡Felices fiestas, crack! Dominas HTML5 y CSS de matrícula de honor.";
+      launchConfetti(150);
+    } else if (pct >= 75) {
+      trophy.textContent = "🎄";
+      msgBox.textContent = "¡Gran repaso navideño! Tienes una base muy sólida para volver con todo en enero.";
+      launchConfetti(95);
+    } else if (pct >= 55) {
+      trophy.textContent = "🎁";
+      msgBox.textContent = "¡Buen trabajo! Descansa en Navidad y repasa un par de reglas de Flexbox, formularios o accesibilidad.";
+    } else if (pct >= 35) {
+      trophy.textContent = "❄️";
+      msgBox.textContent = "¡Buen intento! Las explicaciones ya te han dejado varias pistas; reinténtalo cuando quieras.";
+    } else {
+      trophy.textContent = "🎅";
+      msgBox.textContent = "¡Disfruta de las vacaciones y haz otra ronda sin prisa! Cada partida fija mejor los conceptos.";
+    }
+  }
+
+  function launchConfetti(count) {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const canvas = document.getElementById("confetti-canvas");
+    const ctx = canvas.getContext("2d");
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+    const colors = ["#dc2626", "#16a34a", "#facc15", "#fef08a", "#ffffff"];
+    const pieces = Array.from({ length: count }, () => ({
+      x: Math.random() * canvas.width,
+      y: -20 - Math.random() * 120,
+      w: 8 + Math.random() * 6,
+      h: 6 + Math.random() * 6,
+      color: colors[Math.floor(Math.random() * colors.length)],
+      vx: -2 + Math.random() * 4,
+      vy: 3 + Math.random() * 4,
+      rot: Math.random() * Math.PI * 2,
+      vrot: -0.1 + Math.random() * 0.2
+    }));
+
+    let frame = 0;
+    function tick() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      pieces.forEach(p => {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.rot += p.vrot;
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.rot);
+        ctx.fillStyle = p.color;
+        ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+        ctx.restore();
+      });
+      frame++;
+      if (frame < 135) {
+        requestAnimationFrame(tick);
+      } else {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+    }
+    requestAnimationFrame(tick);
+  }
+
+  btnStart.addEventListener("click", startGame);
+  btnNext.addEventListener("click", nextStep);
+  btnRestart.addEventListener("click", startGame);
+  btnModalGo.addEventListener("click", closeSurpriseModal);
+
+  document.addEventListener("keydown", (e) => {
+    if (state.modalOpen) {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        closeSurpriseModal();
+      }
+      return;
+    }
+
+    if (screens.welcome.classList.contains("active") && e.key === "Enter") {
+      e.preventDefault();
+      startGame();
+      return;
+    }
+
+    if (screens.results.classList.contains("active") && e.key === "Enter") {
+      e.preventDefault();
+      startGame();
+      return;
+    }
+
+    if (screens.game.classList.contains("active")) {
+      if (!state.answered) {
+        const keyMap = { a: 0, b: 1, c: 2, d: 3 };
+        const idx = keyMap[e.key.toLowerCase()];
+        if (idx !== undefined) {
+          const btn = optionsContainer.querySelectorAll(".option-btn")[idx];
+          if (btn && !btn.disabled) {
+            e.preventDefault();
+            handleAnswer(idx);
+          }
+        }
+      } else if (e.key === "Enter") {
+        e.preventDefault();
+        nextStep();
+      }
+    }
+  });
+})();
+</script>
+</body>
+</html>
